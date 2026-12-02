@@ -59,18 +59,27 @@ button, a { font: inherit; }
 .sea-video {
   object-fit: cover;
   object-position: center;
+  filter: saturate(1.1);
 }
 
 .sea-video { z-index: 1; }
 
 .sea-shade {
   z-index: 2;
-  background: rgba(10, 16, 20, 0.42);
+  background: rgba(10, 16, 20, 0.26);
 }
 
 .site-header,
 main,
 .site-footer { position: relative; z-index: 1; }
+
+.nav-links,
+.nav-panel,
+.nav-toggle,
+.chapter-inner,
+.site-footer {
+  text-shadow: 0 1px 2px rgba(8, 12, 16, 0.8), 0 0 14px rgba(8, 12, 16, 0.45);
+}
 
 .sprite { position: absolute; width: 0; height: 0; }
 
@@ -209,6 +218,7 @@ main,
 .hero-logo {
   display: block;
   height: auto;
+  filter: brightness(1.15);
 }
 
 .hero-logo-wide { display: none; }
@@ -357,46 +367,153 @@ html.js .reveal.is-in {
 
 .prose { margin-top: 36px; }
 
-#service .prose { margin-top: 22px; }
+#service .prose { margin-top: 18px; }
+
+#service .prose,
+.service-close {
+  text-shadow: 0 1px 2px rgba(8, 12, 16, 0.85), 0 0 16px rgba(8, 12, 16, 0.55);
+}
+
+.service-lead {
+  margin: 40px 0 0;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(8, 12, 16, 0.85), 0 0 16px rgba(8, 12, 16, 0.55);
+}
+
+.flow {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+  margin: 64px 0 0;
+  padding: 26px 0 0;
+  position: relative;
+  line-break: strict;
+  text-shadow: 0 1px 2px rgba(8, 12, 16, 0.9), 0 0 14px rgba(8, 12, 16, 0.7);
+}
+
+.flow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.flow li { position: relative; min-width: 0; }
+
+.flow li.is-yours::before {
+  content: "";
+  position: absolute;
+  top: -26px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--brass);
+}
+
+.flow-step,
+.flow-who {
+  margin: 0;
+  font-family: Figtree, "Hiragino Sans", sans-serif;
+  font-weight: 500;
+}
+
+.flow-step {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.flow-who {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.flow li.is-yours .flow-step,
+.flow li.is-yours .flow-who { color: var(--brass); }
+
+.flow h3 {
+  margin: 14px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+
+.flow li > p:last-child {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.service-close {
+  margin: 72px 0 0;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 500;
+  line-height: 1.85;
+  letter-spacing: 0.05em;
+}
+
+.soft-break { display: none; }
+
+@media (max-width: 860px) {
+  .soft-break { display: block; }
+
+  .flow {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 48px;
+    padding: 0 0 0 22px;
+  }
+
+  .flow::before {
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .flow li { padding: 0 0 32px; }
+
+  .flow li:last-child { padding-bottom: 0; }
+
+  .flow li.is-yours::before {
+    top: 4px;
+    bottom: 0;
+    left: -22px;
+    width: 1px;
+    height: auto;
+  }
+}
 
 .prose p + p { margin-top: 1.4em; }
 
 .lede { margin-top: 28px; }
 
 #service h2.service-mark {
-  position: relative;
-  width: min(400px, 100%);
-  aspect-ratio: 1744 / 378;
-  margin: 0;
+  width: min(500px, 100%);
+  margin: 16px 0 0;
   font-size: 0;
   line-height: 0;
   letter-spacing: 0;
 }
 
-#service h2.service-mark::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 6%;
-  top: 50%;
-  width: 96%;
-  height: 130%;
-  transform: translateY(-50%);
-  background: radial-gradient(ellipse at 40% 50%,
-    rgba(244, 241, 234, 0.32) 0%,
-    rgba(244, 241, 234, 0.1) 42%,
-    rgba(244, 241, 234, 0) 70%);
-  pointer-events: none;
-}
-
 #service h2.service-mark img {
-  position: absolute;
-  z-index: 1;
-  left: calc(100% * -214 / 1744);
-  top: calc(100% * -184 / 378);
   display: block;
-  width: calc(100% * 2143 / 1744);
-  max-width: none;
+  width: 100%;
   height: auto;
 }
 
