@@ -8,7 +8,7 @@
 document.documentElement.classList.add("js");
 
 const LINKS = {
-  serviceUrl: "",
+  serviceUrl: "https://effyclip.com/",
   email: "aaron.intelligence2026@gmail.com",
 };
 

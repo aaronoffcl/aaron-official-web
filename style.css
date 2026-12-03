@@ -449,7 +449,26 @@ html.js .reveal.is-in {
 
 .form-status.is-error { color: #e9a6a6; }
 
-.contact-alt { margin-top: 48px; }
+
+.service-link a {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid var(--ivory);
+  background: rgba(10, 16, 20, 0.55);
+  color: var(--ivory);
+  font-family: Figtree, "Hiragino Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.service-link a:hover,
+.service-link a:focus-visible {
+  background: var(--ivory);
+  color: #10181c;
+}
 
 .service-link,
 .news-empty {
@@ -463,8 +482,7 @@ html.js .reveal.is-in {
 
 #service .prose { margin-top: 18px; }
 
-#service .prose,
-.service-close {
+#service .prose {
   text-shadow: 0 1px 2px rgba(8, 12, 16, 0.85), 0 0 16px rgba(8, 12, 16, 0.55);
 }
 
@@ -551,13 +569,6 @@ html.js .reveal.is-in {
   color: var(--muted);
 }
 
-.service-close {
-  margin: 72px 0 0;
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 500;
-  line-height: 1.85;
-  letter-spacing: 0.05em;
-}
 
 .soft-break { display: none; }
 
