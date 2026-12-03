@@ -118,3 +118,32 @@ if (reduceMotion) {
   }, { threshold: 0.18 });
   revealItems.forEach((item) => revealWatcher.observe(item));
 }
+
+const contactForm = document.querySelector(".contact-form");
+if (contactForm) {
+  const status = contactForm.querySelector(".form-status");
+  const submit = contactForm.querySelector(".form-submit");
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submit.disabled = true;
+    status.classList.remove("is-error");
+    status.textContent = "送信しています…";
+    try {
+      const endpoint = contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || String(result.success) === "false") throw new Error(result.message || "failed");
+      contactForm.reset();
+      status.textContent = "送信しました。内容を確認のうえ、ご連絡いたします。";
+    } catch {
+      status.classList.add("is-error");
+      status.textContent = `送信できませんでした。お手数ですが ${LINKS.email} まで直接ご連絡ください。`;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=82">
+  <link rel="stylesheet" href="style.css?v=83">
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -186,9 +186,32 @@
         <p class="eyebrow">Contact</p>
         <h2>お問い合わせ</h2>
         <div class="prose">
-          <p>お仕事のご相談・お問い合わせは、メールにて受け付けております。</p>
+          <p>お仕事のご相談・お問い合わせは、下記のフォームより受け付けております。</p>
         </div>
-        <ul class="facts">
+        <form class="contact-form" action="https://formsubmit.co/aaron.intelligence2026@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="【aaron-official.com】お問い合わせ">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field">
+            <label for="cf-name">お名前<span class="req">必須</span></label>
+            <input id="cf-name" name="お名前" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-company">会社名<span class="opt">任意</span></label>
+            <input id="cf-company" name="会社名" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="cf-email">メールアドレス<span class="req">必須</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cf-message">お問い合わせ内容<span class="req">必須</span></label>
+            <textarea id="cf-message" name="お問い合わせ内容" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">送信する</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <ul class="facts contact-alt">
           <li><span>Email</span><strong><a href="mailto:aaron.intelligence2026@gmail.com">aaron.intelligence2026@gmail.com</a></strong></li>
         </ul>
       </div>
@@ -200,6 +223,6 @@
     <p class="footer-name">Aaron Intelligence</p>
   </footer>
 
-  <script src="script.js?v=66"></script>
+  <script src="script.js?v=67"></script>
 </body>
 </html>
