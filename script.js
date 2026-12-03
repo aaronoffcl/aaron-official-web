@@ -10,7 +10,6 @@ document.documentElement.classList.add("js");
 const LINKS = {
   serviceUrl: "",
   email: "aaron.intelligence2026@gmail.com",
-  phone: "[removed]",
 };
 
 const NEWS = [];
