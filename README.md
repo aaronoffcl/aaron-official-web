@@ -22,12 +22,12 @@ python3 -m http.server 8765
 
 ## 公開（GitHub Pages）
 
-ドメインは **`aaron-official.com`**。リポジトリ直下の `CNAME` がこのドメインを指している。`_config.yml` は GitHub Pages（Jekyll）が `docs` などを公開対象から外すための設定なので、削除しない。
+ドメインは **`aaronintelligence.site`**。リポジトリ直下の `CNAME` がこのドメインを指している。`_config.yml` は GitHub Pages（Jekyll）が `docs` などを公開対象から外すための設定なので、削除しない。
 
 1. `main` ブランチを GitHub にプッシュする
 2. リポジトリ設定 → Pages → Branch を `main`、フォルダを `/ (root)` にする
-3. Custom domain に `aaron-official.com` を設定する
-4. Cloudflare の DNS で、頂点ドメイン `aaron-official.com` に次の A レコードを向ける（Name は `@`）
+3. Custom domain に `aaronintelligence.site` を設定する
+4. Cloudflare の DNS で、頂点ドメイン `aaronintelligence.site` に次の A レコードを向ける（Name は `@`）
    - `185.199.108.153`
    - `185.199.109.153`
    - `185.199.110.153`
