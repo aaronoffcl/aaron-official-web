@@ -87,17 +87,31 @@ const sectionWatcher = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".chapter").forEach((section) => sectionWatcher.observe(section));
 
-const revealItems = document.querySelectorAll(".reveal");
+const popTargets = [
+  ".chapter-inner > :not(.statement, .flow, .facts, .news-list, .contact-form)",
+  ".statement > :not(.mission)",
+  ".mission > li",
+  ".flow > li",
+  ".facts > li",
+  ".contact-form > :not([type=hidden], .form-trap)",
+].join(", ");
+document.querySelectorAll(popTargets).forEach((item) => item.classList.add("pop"));
+
+const revealItems = document.querySelectorAll(".reveal, .pop");
 if (reduceMotion) {
   revealItems.forEach((item) => item.classList.add("is-in"));
 } else {
   const revealWatcher = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-in");
-      revealWatcher.unobserve(entry.target);
-    });
-  }, { threshold: 0.18 });
+    // 同時に画面へ入ったものは、上から順に少しずつずらして出す
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((entry, i) => {
+        entry.target.style.setProperty("--pop-delay", `${Math.min(i, 6) * 0.09}s`);
+        entry.target.classList.add("is-in");
+        revealWatcher.unobserve(entry.target);
+      });
+  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
   revealItems.forEach((item) => revealWatcher.observe(item));
 }
 

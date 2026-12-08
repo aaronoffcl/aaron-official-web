@@ -357,6 +357,22 @@ html.js .reveal.is-in {
   transform: none;
 }
 
+/* スクロールで、要素ごとに下からピョンと出す（script.js が .pop を付ける） */
+html.js .pop {
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  transition:
+    opacity 0.45s ease var(--pop-delay, 0s),
+    transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay, 0s),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+html.js .pop.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 .lede,
 .prose p,
 .contact-form {
@@ -732,6 +748,8 @@ html.reduce { scroll-behavior: auto; }
   html { scroll-behavior: auto; }
   .sea-video { display: none; }
   .compass,
-  .reveal { transition: none; }
-  html.js .reveal { opacity: 1; transform: none; }
+  .reveal,
+  .pop { transition: none; }
+  html.js .reveal,
+  html.js .pop { opacity: 1; transform: none; }
 }
