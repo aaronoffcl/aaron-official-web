@@ -1,16 +1,10 @@
 /**
- * EFFY CLIPの公開サイトが決まったら、ここにURLを入れる。
- * 空のあいだは、案内の文だけを出してリンクにはしない。
- *
  * 知らせを足すときは、公開した事実だけを NEWS に追加する。
  * { date: "2026-11-10", label: "2026.11.10", category: "お知らせ", title: "タイトル" }
  */
 document.documentElement.classList.add("js");
 
-const LINKS = {
-  serviceUrl: "https://effyclip.com/",
-  email: "aaron.intelligence2026@gmail.com",
-};
+const CONTACT_EMAIL = "aaron.intelligence2026@gmail.com";
 
 const NEWS = [];
 
@@ -39,17 +33,6 @@ function renderNews() {
   }
 }
 
-function renderServiceLink() {
-  const slot = document.querySelector(".service-link");
-  if (!slot || !LINKS.serviceUrl) return;
-  const link = document.createElement("a");
-  link.href = LINKS.serviceUrl;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = "EFFY CLIPのサイトを開く";
-  slot.replaceChildren(link);
-}
-
 function setMenu(open) {
   panel.hidden = !open;
   toggle.setAttribute("aria-expanded", String(open));
@@ -75,7 +58,6 @@ function prepareFilm() {
 }
 
 renderNews();
-renderServiceLink();
 prepareFilm();
 
 toggle.addEventListener("click", () => setMenu(panel.hidden));
@@ -141,7 +123,7 @@ if (contactForm) {
       status.textContent = "送信しました。内容を確認のうえ、ご連絡いたします。";
     } catch {
       status.classList.add("is-error");
-      status.textContent = `送信できませんでした。お手数ですが ${LINKS.email} まで直接ご連絡ください。`;
+      status.textContent = `送信できませんでした。お手数ですが ${CONTACT_EMAIL} まで直接ご連絡ください。`;
     } finally {
       submit.disabled = false;
     }

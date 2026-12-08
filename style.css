@@ -470,12 +470,6 @@ html.js .reveal.is-in {
   color: #10181c;
 }
 
-.service-link,
-.news-empty {
-  margin: 0;
-  color: var(--ink);
-}
-
 .prose { margin-top: 36px; }
 
 #service { --yours: #e48eb8; }
@@ -622,7 +616,6 @@ html.js .reveal.is-in {
   height: auto;
 }
 
-.points,
 .facts,
 .news-list {
   list-style: none;
@@ -630,14 +623,12 @@ html.js .reveal.is-in {
   padding: 0;
 }
 
-.points li,
 .facts li,
 .news-list li {
   padding: 16px 0;
   border-top: 1px solid var(--line);
 }
 
-.points li:last-child,
 .facts li:last-child,
 .news-list li:last-child { border-bottom: 1px solid var(--line); }
 
@@ -666,7 +657,7 @@ html.js .reveal.is-in {
 
 .service-link,
 .news-empty {
-  margin-top: 32px;
+  margin: 32px 0 0;
   color: var(--muted);
 }
 
