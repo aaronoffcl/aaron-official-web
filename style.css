@@ -81,8 +81,6 @@ main,
   text-shadow: 0 1px 2px rgba(8, 12, 16, 0.8), 0 0 14px rgba(8, 12, 16, 0.45);
 }
 
-.sprite { position: absolute; width: 0; height: 0; }
-
 .skip {
   position: absolute;
   left: 16px;
@@ -141,17 +139,6 @@ main,
 .nav-panel a:focus-visible,
 .nav-panel a.is-current {
   color: var(--ivory);
-}
-
-.compass {
-  display: block;
-  overflow: visible;
-  color: var(--ivory);
-}
-
-.scroll-cue:hover .compass,
-.scroll-cue:focus-visible .compass {
-  opacity: 1;
 }
 
 .nav-toggle {
@@ -228,26 +215,6 @@ main,
 @media (min-width: 900px) {
   .hero-logo-wide { display: block; width: 70vw; }
   .hero-logo-stack { display: none; }
-}
-
-.scroll-cue {
-  position: absolute;
-  z-index: 3;
-  right: clamp(20px, 4vw, 48px);
-  bottom: clamp(48px, 9vh, 88px);
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  color: var(--hero);
-  text-decoration: none;
-}
-
-.scroll-cue .compass {
-  width: 32px;
-  height: 32px;
-  opacity: 0.9;
-  color: var(--hero);
 }
 
 .chapter {
@@ -710,12 +677,6 @@ html.js .pop.is-in {
   background: transparent;
 }
 
-.site-footer .compass {
-  width: 24px;
-  height: 24px;
-  color: var(--ivory);
-}
-
 .footer-name { margin: 0; }
 
 .footer-name {
@@ -753,7 +714,6 @@ html.reduce { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sea-video { display: none; }
-  .compass,
   .reveal,
   .pop { transition: none; }
   html.js .reveal,
