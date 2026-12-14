@@ -67,7 +67,7 @@ const popTargets = [
   ".mission > li",
   ".flow > li",
   ".facts > li",
-  ".news-item > *",
+  ".news-list > li",
   ".contact-form > :not([type=hidden], .form-trap)",
 ].join(", ");
 document.querySelectorAll(popTargets).forEach((item) => item.classList.add("pop"));
