@@ -12,7 +12,7 @@ python3 -m http.server 8765
 
 ## 更新するとき
 
-- お知らせ: `script.js` の `NEWS` に追加する（空のあいだは「公開中の知らせはありません。」と表示）
+- お知らせ: `index.html` の `.news-list` に `<li><article class="news-item">…</article></li>` を新しい順に追加する
 - お問い合わせフォーム: FormSubmit 経由で `script.js` の `CONTACT_EMAIL` に届く。ドメインを変えたときは、届いた確認メールで再度有効化する
 - `style.css` または `script.js` を更新したあとに表示が変わらない場合は、`index.html` の `?v=` を上げる
 

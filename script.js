@@ -1,37 +1,12 @@
-/**
- * 知らせを足すときは、公開した事実だけを NEWS に追加する。
- * { date: "2026-11-10", label: "2026.11.10", category: "お知らせ", title: "タイトル" }
- */
 document.documentElement.classList.add("js");
 
 const CONTACT_EMAIL = "aaron.intelligence2026@gmail.com";
-
-const NEWS = [];
 
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
 const panel = document.querySelector(".nav-panel");
 const video = document.querySelector(".sea-video");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function renderNews() {
-  const list = document.querySelector(".news-list");
-  const empty = document.querySelector(".news-empty");
-  if (!list || !empty || !NEWS.length) return;
-  empty.hidden = true;
-  for (const item of NEWS) {
-    const row = document.createElement("li");
-    const time = document.createElement("time");
-    time.dateTime = item.date;
-    time.textContent = item.label;
-    const category = document.createElement("span");
-    category.textContent = item.category;
-    const title = document.createElement("span");
-    title.textContent = item.title;
-    row.append(time, category, title);
-    list.append(row);
-  }
-}
 
 function setMenu(open) {
   panel.hidden = !open;
@@ -57,7 +32,6 @@ function prepareFilm() {
   video.addEventListener("error", () => document.documentElement.classList.add("video-paused"));
 }
 
-renderNews();
 prepareFilm();
 
 toggle.addEventListener("click", () => setMenu(panel.hidden));
@@ -93,6 +67,7 @@ const popTargets = [
   ".mission > li",
   ".flow > li",
   ".facts > li",
+  ".news-item > *",
   ".contact-form > :not([type=hidden], .form-trap)",
 ].join(", ");
 document.querySelectorAll(popTargets).forEach((item) => item.classList.add("pop"));
