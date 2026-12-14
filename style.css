@@ -681,14 +681,7 @@ html.js .pop.is-in {
   font-size: clamp(18px, 2.2vw, 24px);
   font-weight: 500;
   line-height: 1.5;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.3em;
-  transition: text-decoration-color 0.2s ease;
 }
-
-.news-item summary:hover .news-title,
-.news-item summary:focus-visible .news-title { text-decoration-color: currentColor; }
 
 /* 右端の＋。開くと×に回る */
 .news-toggle {
