@@ -111,8 +111,11 @@ main,
 }
 
 .brand {
+  position: absolute;
+  z-index: 7;
+  top: calc((var(--header) - 48px) / 2);
+  left: clamp(20px, 4vw, 48px);
   display: block;
-  flex: none;
 }
 
 .brand img {
