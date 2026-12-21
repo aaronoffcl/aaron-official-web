@@ -210,10 +210,10 @@ main,
 
 .hero-logo-wide { display: none; }
 
-.hero-logo-stack { width: min(85vw, calc(100vw - 32px)); }
+.hero-logo-stack { width: min(94vw, calc(100vw - 24px)); }
 
 @media (min-width: 900px) {
-  .hero-logo-wide { display: block; width: 70vw; }
+  .hero-logo-wide { display: block; width: 75vw; }
   .hero-logo-stack { display: none; }
 }
 
@@ -265,14 +265,6 @@ main,
   margin: -6px 0 18px;
   font-size: 15px;
   letter-spacing: 0.18em;
-}
-
-.logo-mark {
-  display: block;
-  width: auto;
-  height: clamp(240px, 46vh, 440px);
-  margin-top: 12px;
-  filter: drop-shadow(0 2px 6px rgba(8, 12, 16, 0.7));
 }
 
 .statement + .statement { margin-top: clamp(72px, 12vh, 120px); }
