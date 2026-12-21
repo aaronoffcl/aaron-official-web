@@ -110,18 +110,6 @@ main,
   color: var(--hero);
 }
 
-.brand {
-  display: block;
-  flex: none;
-}
-
-.brand img {
-  display: block;
-  width: auto;
-  height: 44px;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -277,6 +265,14 @@ main,
   margin: -6px 0 18px;
   font-size: 15px;
   letter-spacing: 0.18em;
+}
+
+.logo-mark {
+  display: block;
+  width: auto;
+  height: clamp(240px, 46vh, 440px);
+  margin-top: 12px;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
 }
 
 .statement + .statement { margin-top: clamp(72px, 12vh, 120px); }
