@@ -110,6 +110,19 @@ main,
   color: var(--hero);
 }
 
+.brand {
+  display: block;
+  flex: none;
+}
+
+.brand img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -210,10 +223,10 @@ main,
 
 .hero-logo-wide { display: none; }
 
-.hero-logo-stack { width: min(94vw, calc(100vw - 24px)); }
+.hero-logo-stack { width: min(85vw, calc(100vw - 32px)); }
 
 @media (min-width: 900px) {
-  .hero-logo-wide { display: block; width: 75vw; }
+  .hero-logo-wide { display: block; width: 70vw; }
   .hero-logo-stack { display: none; }
 }
 
