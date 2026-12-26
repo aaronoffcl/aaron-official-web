@@ -658,9 +658,10 @@ html.js .pop.is-in {
 .facts a { text-underline-offset: 0.28em; }
 
 .sns-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  justify-items: start;
+  gap: 0 24px;
 }
 
 .service-link {
